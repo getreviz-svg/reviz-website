@@ -26,8 +26,8 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)');
 let io;
 function fx(){io?.disconnect();if(calm.matches||!window.IntersectionObserver)return;
 io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-app.querySelectorAll('h1,h2,h3,section p,article,.subjects a,.list li,details,.viewer,.product>div').forEach(el=>{el.classList.add('rv');el.style.transitionDelay=(Array.prototype.indexOf.call(el.parentNode.children,el)%4)*70+'ms';io.observe(el)})}
-let busy;function move(){busy=0;$('header').classList.toggle('small',scrollY>40);document.documentElement.style.setProperty('--s',calm.matches?0:Math.min(scrollY,900))}
+app.querySelectorAll('h1,h2,h3,section p,article,.subjects a,.list li,details,.viewer,.product>div').forEach(el=>{if(el.closest('.hero'))return;el.classList.add('rv');el.style.transitionDelay=(Array.prototype.indexOf.call(el.parentNode.children,el)%4)*70+'ms';io.observe(el)})}
+let busy;function move(){busy=0;$('header').classList.toggle('small',scrollY>40);$('.deck')?.style.setProperty('--s',calm.matches?0:Math.min(scrollY,900))}
 addEventListener('scroll',()=>{if(!busy)busy=requestAnimationFrame(move)},{passive:true});
 function render(q){const [r,a]=location.hash.slice(1).split('/');const p=PRODUCTS.find(x=>x.id===a);
 app.innerHTML=typeof q==='string'?notes('',q):r==='notes'?notes(a):r==='product'&&p?product(p):r==='subjects'?subjects():r==='free'?free():pages[r]?pages[r]():home();
@@ -37,3 +37,5 @@ $('#menu').onclick=e=>e.target.setAttribute('aria-expanded',$('#nav').classList.
 $('#search').onsubmit=e=>{e.preventDefault();render(e.target.querySelector('input').value);scrollTo(0,0)};
 app.onclick=e=>{const b=e.target.closest('[data-step]');if(!b)return;const v=b.closest('.viewer'),ps=v.querySelectorAll('.page'),i=(+v.dataset.i+ +b.dataset.step+ps.length)%ps.length;v.dataset.i=i;ps.forEach((x,n)=>x.hidden=n!==i);v.querySelector('output').textContent=`Page ${i+1} of ${ps.length}`};
 render();
+
+if(window.IntersectionObserver&&!calm.matches){const c=$('.contact');c.classList.add('wait');new IntersectionObserver(([e],o)=>{if(e.isIntersecting){c.classList.replace('wait','pop');o.disconnect()}}).observe(c)}

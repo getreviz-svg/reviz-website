@@ -56,3 +56,18 @@ footer .soc{display:grid;place-items:center;width:84px;height:84px;border-radius
 .motto{font:400 1.5rem PH,cursive;margin:3.5rem 0 1.5rem}footer p a{display:inline-block;margin:0 .8rem}footer a:hover,footer a:focus-visible{color:var(--purple)}
 .about p{max-width:44rem;font-size:1.15rem}.big{font:700 clamp(1.7rem,3.5vw,2.8rem)/1.25 PH,cursive;max-width:50rem}.navy .big{margin-inline:auto}
 .about h1{font-size:clamp(2.8rem,8vw,6rem);margin:0 0 .4em}
+.contact.btn{background:var(--orange);margin:1rem 0}footer .contact{display:inline-block}footer .contact:hover{color:var(--ink)}
+.contact.wait{opacity:0}.contact.pop{animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}@keyframes pop{from{opacity:0;scale:.4;translate:0 30px}}
+footer p a[href^="mailto"],footer p a[href*="instagram"]:not(.btn){margin:0 .2rem}
+#app{min-height:100vh;animation:enter .7s .7s both}header{animation:enter .6s .7s backwards}
+.intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--purple);color:var(--lime);pointer-events:none;animation:curtain .6s .65s cubic-bezier(.7,0,.2,1) forwards}
+.intro b{font:800 clamp(4rem,18vw,9rem) Br,sans-serif;letter-spacing:-.035em;animation:up .45s both}
+@keyframes curtain{to{translate:0 -100%;visibility:hidden}}@keyframes enter{from{opacity:0}}
+.say h1 span{animation-delay:.9s}.say h1 span:nth-child(2){animation-delay:1s}.say h1 span:nth-child(3){animation-delay:1.1s}.say h1 span:nth-child(4){animation-delay:1.2s}
+@media(prefers-reduced-motion:reduce){.intro{display:none}}
+/* calmer, lighter motion */
+#app{animation:none}header{animation:enter 1s 1.5s backwards}
+.intro{animation:curtain 1.1s 1.3s cubic-bezier(.65,0,.35,1) forwards;will-change:translate}.intro b{animation:up .9s cubic-bezier(.22,1,.36,1) both}
+.say h1 span{animation-duration:1.1s;animation-timing-function:cubic-bezier(.22,1,.36,1);animation-delay:1.7s}.say h1 span:nth-child(2){animation-delay:1.9s}.say h1 span:nth-child(3){animation-delay:2.1s}.say h1 span:nth-child(4){animation-delay:2.3s}
+.rv{transform:translateY(28px);transition:opacity 1.1s ease-out,transform 1.1s cubic-bezier(.22,1,.36,1)}.rv.in{transform:none}
+.ticker div{animation-duration:55s;will-change:translate}.blob{animation-duration:35s}.sticker{animation-duration:6s}
