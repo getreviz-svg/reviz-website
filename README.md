@@ -1,50 +1,14 @@
-# REVIZ website (starter v1)
-
-A responsive static website for REVIZ. It is ready to preview locally and deploy to Cloudflare Pages.
-
-## Files
-- `index.html` — complete website (HTML, CSS and JavaScript)
-- `README.md` — setup and publishing notes
-
-## Preview
-Open `index.html` in a browser.
-
-## Before accepting orders
-The first product is intentionally marked **Coming soon**. No payment or PDF delivery is connected yet.
-
-1. Open `index.html` in a text editor.
-2. Find `const notes = [` near the bottom.
-3. For each product, set:
-   - `title`, `category`, `description`, `price`
-   - `previewUrl`: public link to a sample PDF (optional)
-   - `checkoutUrl`: the product's real checkout URL (required to enable Buy now)
-4. Only upload sample pages publicly. Keep the full paid PDF private and configure delivery through your payment/digital-product provider.
-5. Replace `hello@getreviz.in` with an email address you control, or remove the email link.
-
-Example product entry:
-```js
-{
-  id: "modern-indian-history",
-  title: "Modern Indian History",
-  category: "History",
-  description: "Concise revision notes for competitive exam aspirants.",
-  price: 25,
-  status: "Available",
-  cover: "sand",
-  previewUrl: "https://YOUR-PUBLIC-SAMPLE-LINK",
-  checkoutUrl: "https://YOUR-CHECKOUT-LINK"
-}
-```
-
-## Free deployment with Cloudflare Pages
-1. Create/sign in to a Cloudflare account.
-2. Create a GitHub repository and upload `index.html` (and this README).
-3. In Cloudflare Dashboard, open **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-4. Select the repository. For a plain static HTML site, leave the build command blank and set the output directory to `/` (or the repository root, depending on the UI prompt).
-5. Deploy. Cloudflare will provide a `*.pages.dev` address.
-6. Later, connect a custom domain if you decide to buy one.
-
-## Notes
-- This is a static front-end. It does not process payments, store customer data, or deliver paid files by itself.
-- Test checkout links and PDF access from a separate browser/device before announcing a product.
-- Add your final logo artwork and exact brand colours once you have them.
+# REVIZ website
+## Put it online (replaces the current site)
+Fonts (Bricolage Grotesque, DM Sans, Patrick Hand) are bundled in public/fonts with their licences.
+1. Install Node.js (LTS) from nodejs.org.
+2. Unzip, open a terminal in the `reviz` folder.
+3. Run `npx wrangler login`, then `npx wrangler deploy`.
+The name in wrangler.jsonc (reviz-website) must match your Worker, and you must log in to the same Cloudflare account.
+Keep a copy of your old site files first.
+## Add images and products
+Put images (3:4 shape, under 300 KB) in public/images. In public/products.js set e.g. cover:"images/cover.jpg", samples:["images/p1.jpg","images/p2.jpg"], pages:20. Then deploy again.
+## Before launch
+Add your email, policies, page count, and check the topic list against your PDF.
+## Payments (not built)
+Needs Worker code: create a Razorpay order, verify the payment signature on the server, then release the PDF from private R2 storage. Keep secret keys in Worker secrets. Never put paid PDFs in /public.
