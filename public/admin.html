@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>REVIZ Admin · Dashboard preview</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="index.html">REVIZ<span>ADMIN</span></a>
+  <p class="side-label">WORKSPACE</p>
+  <nav aria-label="Admin navigation">
+    <button class="nav-item active" data-view="overview">▦ <span>Overview</span></button>
+    <button class="nav-item" data-view="products">▤ <span>Products</span></button>
+    <button class="nav-item" data-view="orders">⌑ <span>Orders</span></button>
+    <button class="nav-item" data-view="customers">♙ <span>Customers</span></button>
+    <button class="nav-item" data-view="settings">⚙ <span>Settings</span></button>
+  </nav>
+  <a class="back-link" href="index.html">← View storefront</a>
+</aside>
+<main class="main">
+  <header class="topbar"><div><p class="eyebrow">REVIZ WORKSPACE</p><h1 id="page-title">Overview</h1></div><span class="preview-pill">PREVIEW MODE</span></header>
+  <div class="notice"><strong>Dashboard preview</strong><span>This is a design scaffold. Sign-in, database, payments and live order data are not connected. Do not use it to manage real customers or payments.</span></div>
+  <section id="view" aria-live="polite"></section>
+  <footer>REVIZ Admin · Private workspace setup in progress</footer>
+</main>
+<script src="products.js"></script><script src="admin.js"></script>
+</body></html>
