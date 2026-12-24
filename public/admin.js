@@ -1,29 +1,30 @@
-const viewRoot=document.querySelector('#view');
-const titleRoot=document.querySelector('#page-title');
+const viewRoot=document.querySelector('#view'),titleRoot=document.querySelector('#page-title'),crumbRoot=document.querySelector('#crumb-title');
 const money=n=>'₹'+Number(n).toLocaleString('en-IN');
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let toastTimer;
+function toast(message){const el=document.querySelector('#toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600)}
+function productList(items=PRODUCTS){return items.length?'<div class="product-list">'+items.map(p=>'<div class="product-row"><div class="thumb">PDF</div><div class="product-info"><b>'+safe(p.title)+'</b><span>'+safe(p.subject)+' · Digital download</span></div><span class="price">'+money(p.price)+'</span><span class="status">Listed</span></div>').join('')+'</div>':'<div class="panel empty"><b>No matches found</b>Try another search term.</div>'}
 const views={
-overview:()=>`<div class="stats">
-<div class="stat"><span>Products listed</span><strong>${PRODUCTS.length}</strong><small>In the storefront catalogue</small></div>
-<div class="stat"><span>Orders</span><strong>—</strong><small>Connect order database</small></div>
-<div class="stat"><span>Customers</span><strong>—</strong><small>Connect customer records</small></div>
-<div class="stat"><span>Revenue</span><strong>—</strong><small>Payment integration required</small></div>
-</div>
-<div class="panel-grid"><div class="panel"><div class="section-head"><h2>Recent orders</h2><span class="tag">Not connected</span></div><div class="empty"><b>No live order data yet</b>Orders will appear here after a secure order system is connected.</div></div>
-<div class="panel"><div class="section-head"><h2>Getting started</h2><span class="tag">Setup</span></div><p class="muted">Your storefront catalogue is available. The next steps are secure admin sign-in, a database, and then payments with protected PDF delivery.</p></div></div>
-<div class="section-head"><h2>Storefront products</h2><button class="tag" data-go="products">View products →</button></div>${productList()}`,
-products:()=>`<div class="section-head"><h2>Product catalogue</h2><span class="tag">${PRODUCTS.length} listed</span></div><p class="muted">This preview reads the current public catalogue. Editing and saving products will be enabled after the database and admin authentication are set up.</p>${productList()}`,
-orders:()=>`<div class="panel"><div class="section-head"><h2>Orders</h2><span class="tag">Not connected</span></div><div class="empty"><b>Order management is not connected</b>No real orders are being collected or displayed in this dashboard yet.</div></div>`,
-customers:()=>`<div class="panel"><div class="section-head"><h2>Customers</h2><span class="tag">Not connected</span></div><div class="empty"><b>Customer records are not connected</b>Customer information will only be stored after we build a secure, consent-based checkout flow.</div></div>`,
-settings:()=>`<div class="panel"><h2>Workspace setup</h2>
-<div class="setting-row"><div><b>Admin authentication</b><div class="muted">Protect this dashboard before publishing it.</div></div><span class="tag">Required</span></div>
-<div class="setting-row"><div><b>Database</b><div class="muted">Products, orders and customer records.</div></div><span class="tag">Not connected</span></div>
-<div class="setting-row"><div><b>Payments</b><div class="muted">Payment gateway and server-side verification.</div></div><span class="tag">Not connected</span></div>
-<div class="setting-row"><div><b>PDF delivery</b><div class="muted">Private file storage and time-limited access.</div></div><span class="tag">Not connected</span></div>
-</div>`
+overview:()=>'<div class="stats">'+[
+['Products listed',PRODUCTS.length,'▤','In your storefront catalogue'],
+['Orders','—','↗','Waiting for checkout setup'],
+['Customers','—','♙','Customer area not connected'],
+['Revenue','—','₹','Payments not connected']
+].map((s,i)=>'<article class="stat"><div class="stat-top"><span>'+s[0]+'</span><span class="stat-icon">'+s[2]+'</span></div><strong>'+(i===0?s[1]:'—')+'</strong><small>'+(i===0?s[3]:s[3])+'</small></article>').join('')+'</div>'+
+'<div class="panel-grid"><div class="panel"><div class="section-head"><div><h2>Recent activity</h2><p>Your studio is warming up.</p></div><span class="tag">LIVE PREVIEW</span></div><div class="empty"><b>It's quiet… for now ✨</b>Your real orders will show up here once checkout is connected.</div></div><div class="panel"><div class="section-head"><div><h2>Launch checklist</h2><p>One step at a time.</p></div><span class="tag">IN PROGRESS</span></div><div class="setup-list"><div class="setup-item"><span class="setup-check">✓</span><div><b>Storefront catalogue</b><small>Your product list is showing.</small></div></div><div class="setup-item"><span class="setup-check">2</span><div><b>Secure admin sign-in</b><small>Protect the workspace.</small></div></div><div class="setup-item"><span class="setup-check">3</span><div><b>Payments & PDF delivery</b><small>Sell safely, deliver securely.</small></div></div></div></div></div>'+
+'<div class="section-head"><div><h2>Your products</h2><p>What visitors can discover in your store.</p></div><button class="action-btn soft" data-go="products">Explore catalogue ↗</button></div>'+productList(),
+products:()=>'<div class="section-head"><div><h2>Product catalogue</h2><p>Search the products currently listed on your storefront.</p></div><div class="search-wrap"><input class="search-input" id="product-search" placeholder="⌕  Search products…" aria-label="Search products"></div></div><div id="product-results">'+productList()+'</div><p class="muted">Editing and saving products will be enabled after secure admin sign-in and database setup.</p>',
+orders:()=>'<div class="panel"><div class="section-head"><div><h2>Orders</h2><p>All the future order activity, in one place.</p></div><span class="tag">NOT CONNECTED</span></div><div class="empty"><b>No orders yet — and that's okay 🌱</b>Real order management will appear after we connect a secure checkout and database.</div></div>',
+customers:()=>'<div class="panel"><div class="section-head"><div><h2>Community</h2><p>Your future REVIZ learners.</p></div><span class="tag">NOT CONNECTED</span></div><div class="empty"><b>Your community starts here ♡</b>Customer records will only be stored through a secure, consent-based checkout flow.</div></div>',
+settings:()=>'<div class="panel"><div class="section-head"><div><h2>Workspace settings</h2><p>The foundations before launch.</p></div><span class="tag">SETUP</span></div>'+[['Admin authentication','Protect this dashboard before publishing it.','REQUIRED'],['Database','Products, orders and customer records.','NOT CONNECTED'],['Payments','Payment gateway and server-side verification.','NOT CONNECTED'],['PDF delivery','Private storage and time-limited access.','NOT CONNECTED']].map(x=>'<div class="setting-row"><div><b>'+x[0]+'</b><div class="muted">'+x[1]+'</div></div><span class="tag">'+x[2]+'</span></div>').join('')+'</div>'
 };
-function productList(){return `<div class="product-list">${PRODUCTS.map(p=>`<div class="product-row"><div class="thumb">PDF</div><div class="product-info"><b>${safe(p.title)}</b><span>${safe(p.subject)} · Digital download</span></div><span class="price">${money(p.price)}</span><span class="status">Listed</span></div>`).join('')}</div>`}
-function show(name){const key=views[name]?name:'overview';titleRoot.textContent=key[0].toUpperCase()+key.slice(1);viewRoot.innerHTML=views[key]();document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===key));}
+function show(name){const key=views[name]?name:'overview';const labels={overview:'Overview',products:'Products',orders:'Orders',customers:'Customers',settings:'Settings'};titleRoot.innerHTML=key==='overview'?'Let\'s make revision <em>revolutionary.</em>':labels[key];crumbRoot.textContent=labels[key].toUpperCase();document.querySelector('#welcome-copy').textContent=key==='overview'?'A little progress every day adds up. Here\'s your REVIZ snapshot.':({products:'Your digital shelf, looking sharp.',orders:'A home for every future order.',customers:'Build a community that loves learning.',settings:'Set up the essentials before launch.'})[key];viewRoot.innerHTML=views[key]();document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===key));document.querySelector('#sidebar').classList.remove('open');}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
 viewRoot.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)show(b.dataset.go)});
+viewRoot.addEventListener('input',e=>{if(e.target.id==='product-search'){const q=e.target.value.toLowerCase();document.querySelector('#product-results').innerHTML=productList(PRODUCTS.filter(p=>(p.title+' '+p.subject).toLowerCase().includes(q))) }});
+document.querySelector('#theme-toggle').addEventListener('click',()=>{document.body.classList.toggle('dark');toast(document.body.classList.contains('dark')?'Dark mode on 🌙':'Light mode on ☀')});
+document.querySelector('#menu-toggle').addEventListener('click',()=>document.querySelector('#sidebar').classList.toggle('open'));
+document.querySelector('#notice-close').addEventListener('click',()=>document.querySelector('.notice').remove());
+document.querySelector('#help-btn').addEventListener('click',()=>toast('Preview mode: explore the tabs — nothing here changes live data.'));
+document.querySelector('#today-chip').textContent='✳ '+new Intl.DateTimeFormat('en-IN',{day:'2-digit',month:'short',year:'numeric'}).format(new Date()).toUpperCase();
 show('overview');
