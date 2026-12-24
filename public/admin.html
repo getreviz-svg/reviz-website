@@ -1,29 +1,28 @@
 <!doctype html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>REVIZ Admin · Dashboard preview</title>
-<link rel="stylesheet" href="admin.css">
-</head>
-<body>
-<aside class="sidebar">
-  <a class="brand" href="index.html">REVIZ<span>ADMIN</span></a>
-  <p class="side-label">WORKSPACE</p>
-  <nav aria-label="Admin navigation">
-    <button class="nav-item active" data-view="overview">▦ <span>Overview</span></button>
-    <button class="nav-item" data-view="products">▤ <span>Products</span></button>
-    <button class="nav-item" data-view="orders">⌑ <span>Orders</span></button>
-    <button class="nav-item" data-view="customers">♙ <span>Customers</span></button>
-    <button class="nav-item" data-view="settings">⚙ <span>Settings</span></button>
-  </nav>
-  <a class="back-link" href="index.html">← View storefront</a>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#17151f">
+<title>REVIZ Admin · Workspace</title><link rel="stylesheet" href="admin.css">
+</head><body>
+<aside class="sidebar" id="sidebar">
+ <a class="brand" href="index.html"><span class="brand-mark">R</span><span class="brand-name">REVIZ<small>ADMIN STUDIO</small></span></a>
+ <div class="workspace-chip"><span class="live-dot"></span> YOUR WORKSPACE <span class="chevron">⌄</span></div>
+ <p class="side-label">MENU</p>
+ <nav aria-label="Admin navigation">
+  <button class="nav-item active" data-view="overview"><span class="nav-icon">▦</span><span>Overview</span><kbd>01</kbd></button>
+  <button class="nav-item" data-view="products"><span class="nav-icon">▤</span><span>Products</span><kbd>02</kbd></button>
+  <button class="nav-item" data-view="orders"><span class="nav-icon">↗</span><span>Orders</span><kbd>03</kbd></button>
+  <button class="nav-item" data-view="customers"><span class="nav-icon">♙</span><span>Customers</span><kbd>04</kbd></button>
+  <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span><span>Settings</span><kbd>05</kbd></button>
+ </nav>
+ <div class="sidebar-bottom"><div class="mini-card"><span class="sparkle">✳</span><b>Small steps.<br>Big revision energy.</b><small>Keep building REVIZ.</small></div><a class="back-link" href="index.html">↖ <span>View storefront</span></a><div class="profile"><div class="avatar">R</div><div><b>REVIZ Studio</b><small>Workspace owner</small></div><span class="more">•••</span></div></div>
 </aside>
 <main class="main">
-  <header class="topbar"><div><p class="eyebrow">REVIZ WORKSPACE</p><h1 id="page-title">Overview</h1></div><span class="preview-pill">PREVIEW MODE</span></header>
-  <div class="notice"><strong>Dashboard preview</strong><span>This is a design scaffold. Sign-in, database, payments and live order data are not connected. Do not use it to manage real customers or payments.</span></div>
-  <section id="view" aria-live="polite"></section>
-  <footer>REVIZ Admin · Private workspace setup in progress</footer>
-</main>
+ <header class="topbar"><button class="mobile-menu" id="menu-toggle" aria-label="Toggle menu">☰</button><div class="crumb">WORKSPACE <span>/</span> <b id="crumb-title">OVERVIEW</b></div><div class="top-actions"><button class="icon-btn" id="theme-toggle" title="Toggle theme">☼</button><button class="help-btn" id="help-btn">? <span>Quick help</span></button><div class="top-avatar">R</div></div></header>
+ <div class="notice"><span class="notice-icon">✦</span><div><b>You're in preview mode</b><span>Explore the dashboard freely. Sign-in, database, payments and live order data aren't connected yet.</span></div><button id="notice-close" aria-label="Dismiss notice">×</button></div>
+ <section class="welcome"><div><div class="eyebrow"><span class="live-dot"></span> YOUR COMMAND CENTRE</div><h1 id="page-title">Let's make revision <em>revolutionary.</em></h1><p id="welcome-copy">A little progress every day adds up. Here's your REVIZ snapshot.</p></div><div class="date-chip" id="today-chip">✳ YOUR STUDIO</div></section>
+ <section id="view" aria-live="polite"></section>
+ <footer><span>MADE WITH <b>✳</b> FOR REVISION REBELS</span><span>REVIZ ADMIN · PREVIEW BUILD</span></footer>
+</main><div class="toast" id="toast" role="status"></div>
 <script src="products.js"></script><script src="admin.js"></script>
 </body></html>
