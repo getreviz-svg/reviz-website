@@ -32,7 +32,7 @@ addEventListener('scroll',()=>{if(!busy)busy=requestAnimationFrame(move)},{passi
 function render(q){const [r,a]=location.hash.slice(1).split('/');const p=PRODUCTS.find(x=>x.id===a);
 app.innerHTML=typeof q==='string'?notes('',q):r==='notes'?notes(a):r==='product'&&p?product(p):r==='subjects'?subjects():r==='free'?free():pages[r]?pages[r]():home();
 $('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded',false);fx();}
-addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+addEventListener('hashchange',()=>{document.documentElement.classList.add('seen');document.documentElement.classList.add('seen');render();scrollTo(0,0)});
 $('#menu').onclick=e=>e.target.setAttribute('aria-expanded',$('#nav').classList.toggle('open'));
 $('#search').onsubmit=e=>{e.preventDefault();render(e.target.querySelector('input').value);scrollTo(0,0)};
 app.onclick=e=>{const b=e.target.closest('[data-step]');if(!b)return;const v=b.closest('.viewer'),ps=v.querySelectorAll('.page'),i=(+v.dataset.i+ +b.dataset.step+ps.length)%ps.length;v.dataset.i=i;ps.forEach((x,n)=>x.hidden=n!==i);v.querySelector('output').textContent=`Page ${i+1} of ${ps.length}`};

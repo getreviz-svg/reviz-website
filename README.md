@@ -12,3 +12,7 @@ Put images (3:4 shape, under 300 KB) in public/images. In public/products.js set
 Add your email, policies, page count, and check the topic list against your PDF.
 ## Payments (not built)
 Needs Worker code: create a Razorpay order, verify the payment signature on the server, then release the PDF from private R2 storage. Keep secret keys in Worker secrets. Never put paid PDFs in /public.
+
+## If you host on Cloudflare Pages instead
+Cloudflare Pages: build command empty, output directory `public`. Or: npx wrangler pages deploy public --project-name getreviz
+Never put paid PDFs in public/ or in the Git repository if it is public.
