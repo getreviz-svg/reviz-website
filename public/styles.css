@@ -24,9 +24,9 @@ section,.hero{padding:6rem max(5vw,calc(50% - 580px))}
 @keyframes bob{50%{translate:0 -14px}}
 .blob{position:absolute;right:4%;top:-4%;width:90px;height:90px;background:var(--orange);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);animation:spin 18s linear infinite}@keyframes spin{to{rotate:360deg}}
 .ticker{overflow:hidden;background:var(--lime);border-block:2px solid var(--ink);padding:.7rem 0;rotate:-1.5deg;scale:1.03;position:relative;z-index:2}.ticker div{display:flex;width:max-content;animation:run 30s linear infinite}.ticker span{font:800 1.6rem Br;margin-right:2rem;white-space:nowrap}@keyframes run{to{translate:-50% 0}}
-.subjects{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}.subjects a{--c:var(--orange);min-height:220px;display:flex;flex-direction:column;justify-content:space-between;background:var(--c);border:2px solid var(--ink);border-radius:28px;padding:1.4rem;text-decoration:none;transition:rotate .25s,translate .25s,box-shadow .25s,opacity .7s,transform .7s}
-.subjects a:nth-child(1){grid-column:span 2}.subjects a:nth-child(2){--c:var(--sky)}.subjects a:nth-child(3){--c:var(--pink);border-radius:28px 110px 28px 28px}.subjects a:nth-child(4){--c:var(--lime)}.subjects a:nth-child(5){--c:var(--purple);color:#fff}.subjects a:nth-child(6){--c:var(--sun);border-radius:110px 28px 28px}.subjects a:nth-child(7){--c:var(--ink);color:#fff}
-.subjects b{font-size:2.1rem}.subjects i{align-self:flex-end;font:400 2rem/44px Br;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--ink);text-align:center}.subjects a:hover{rotate:-2deg;translate:0 -8px;box-shadow:8px 8px 0 var(--ink)}
+
+
+
 .purple,.navy,.lime,.pink{border-radius:48px 48px 0 0;margin-top:-40px;position:relative}.purple{background:var(--purple);color:#fff}.navy{background:var(--ink);color:#fff;text-align:center}.lime{background:var(--lime)}.pink{background:var(--pink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,360px));gap:3rem}article{background:var(--cream);color:var(--ink);border:2px solid var(--ink);border-radius:30px;padding:1.2rem}article:nth-child(even){margin-top:3rem}article .sheet{transition:rotate .3s,scale .3s}article:hover .sheet{rotate:-3deg;scale:1.04}.soon{border-style:dashed}.soon .cover{background:var(--sun)}
 .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;padding:0;list-style:none}.list li{background:var(--cream);border:2px solid var(--ink);border-radius:20px;padding:1.3rem}.list li:nth-child(even){rotate:1.5deg}.list span{display:block}
@@ -40,15 +40,15 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2rem;backgr
 .rv{opacity:0;transform:translateY(40px) rotate(1.5deg);transition:opacity .6s,transform .6s cubic-bezier(.2,1.3,.4,1)}.rv.in{opacity:1;transform:none}
 @media(max-width:850px){body{font-size:17px}#menu{display:block}nav{display:none;width:100%;flex-direction:column;align-items:flex-start;max-height:70vh;overflow:auto}nav.open{display:flex}
 section,.hero{padding-block:4rem}.hero,.product{grid-template-columns:minmax(0,1fr)}.hero{padding-top:2.5rem}.say h1{font-size:19vw}.deck{height:110vw;max-height:520px}
-.subjects{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:.5rem 0 1rem}.subjects a{flex:0 0 72%;min-height:260px;scroll-snap-align:start}.subjects a.rv{opacity:1;transform:none}article:nth-child(even){margin-top:0}}
+article:nth-child(even){margin-top:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 html{overflow-x:clip}article a:not(.btn){text-decoration:none}
 h1,h2,h3,.logo,.subjects b,.price,.sticker,.sheet.cover,.ticker span,.btn{font-family:PH,cursive;font-weight:700;letter-spacing:0}
 .logo{font-family:Br,sans-serif;font-weight:800;letter-spacing:-.035em}.logo small{letter-spacing:0}footer p a{display:inline}
-.subjects a{overflow:hidden;position:relative;isolation:isolate}.subjects a::after{content:"";position:absolute;z-index:-1;width:150px;height:150px;border-radius:50%;border:26px solid #fff5;left:-45px;bottom:-60px}
-.subjects a:nth-child(6){border-radius:28px 28px 28px 90px}.subjects b{font-size:2.3rem}.subjects span{margin-right:auto}
-.subjects i{font:600 1.5rem/46px DM,sans-serif;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
-.subjects i{display:grid;place-items:center;line-height:1;padding-bottom:4px}
+
+
+
+
 footer a{text-decoration:none}footer a:hover,footer a:focus-visible{color:var(--lime)}
 footer{display:block;text-align:center;background:#fff;color:var(--ink);border-top:2px solid var(--ink);padding:4rem 5vw 7rem}
 .join{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2rem 6rem}.join h2{margin:0;font-size:clamp(2.2rem,4vw,3.5rem)}.join div{display:flex;gap:1.5rem}
@@ -74,3 +74,30 @@ footer p a[href^="mailto"],footer p a[href*="instagram"]:not(.btn){margin:0 .2re
 /* returning to Home: brief entry, no launch delay */
 /* return visits: same headline motion as launch, without the wait for the purple screen */
 .seen .say h1 span{animation-delay:0s}.seen .say h1 span:nth-child(2){animation-delay:.2s}.seen .say h1 span:nth-child(3){animation-delay:.4s}.seen .say h1 span:nth-child(4){animation-delay:.6s}
+/* subject illustrations */
+.art{display:block;width:100%;height:130px;flex:none;border:2px solid var(--ink);border-radius:18px;background:#fff}
+
+.art .turn{transform-origin:100px 60px;animation:turn 3.2s ease-in-out infinite}@keyframes turn{0%,15%{transform:scaleX(1)}70%,85%{transform:scaleX(-1);opacity:1}100%{transform:scaleX(-1);opacity:0}}
+.art .spin{animation:roll 7s linear infinite}@keyframes roll{to{transform:translateX(-80px)}}
+.art .wave{transform-origin:101px 20px;animation:wave 1.6s ease-in-out infinite}@keyframes wave{50%{transform:skewY(7deg) scaleX(.88)}}
+.art .bar{transform-box:fill-box;transform-origin:bottom;animation:grow 3s ease-in-out infinite alternate}@keyframes grow{from{transform:scaleY(.45)}}
+.art .draw{stroke-dasharray:100;animation:draw 3s ease-in-out infinite}@keyframes draw{0%{stroke-dashoffset:100}60%,100%{stroke-dashoffset:0}}
+.art .float-y{animation:bob 3s ease-in-out infinite}.art .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.18)}}
+.art .sway{transform-origin:101px 70px;animation:sway 3s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.art .leaf{animation:fall 3.5s linear infinite}@keyframes fall{from{transform:translate(0,0)}to{transform:translate(18px,48px);opacity:0}}
+.art .type{stroke-dasharray:100;animation:draw 2.8s linear infinite}
+.art .blink{animation:blink 1.6s ease-in-out infinite}@keyframes blink{50%{opacity:.15}}
+
+/* compact, calm subject cards */
+.subjects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.subjects a{display:grid;grid-template-columns:1fr auto;align-content:start;align-items:center;gap:.15rem .5rem;padding:.6rem;background:#fff;color:var(--ink);border:1px solid #1c1a221a;border-radius:16px;box-shadow:0 2px 10px #1c1a220d;text-decoration:none;transition:translate .25s,box-shadow .25s,opacity 1.1s,transform 1.1s}
+.subjects a:hover{translate:0 -3px;box-shadow:0 8px 20px #1c1a221a}
+.subjects a>.art{grid-column:1/-1;height:96px;border:0;border-radius:10px;margin-bottom:.4rem}
+.subjects b{grid-column:1/-1;font-size:1.35rem;line-height:1.15;padding-inline:.3rem}
+.subjects span{font-size:.85rem;opacity:.7;padding-inline:.3rem}
+.subjects i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#1c1a220f;font:600 1rem/1 DM,sans-serif;transition:.25s}.subjects a:hover i{background:var(--ink);color:#fff}
+@media(max-width:850px){.subjects{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.subjects a>.art{height:78px}.subjects b{font-size:1.15rem}}
+.art .wheel{transform-origin:70px 62px;animation:spin 6s linear infinite}
+.art .puff{animation:rise 3s ease-out infinite both}@keyframes rise{0%{opacity:0;transform:translateY(8px)}30%{opacity:.8}100%{opacity:0;transform:translate(14px,-30px)}}
+.art .ember{animation:ember 1.8s ease-out infinite both}@keyframes ember{0%{opacity:0}20%{opacity:1}100%{opacity:0;transform:translate(var(--x),-24px)}}
+.art .lava{animation:blink 2.4s ease-in-out infinite}
