@@ -13,6 +13,12 @@ Add your email, policies, page count, and check the topic list against your PDF.
 ## Payments (not built)
 Needs Worker code: create a Razorpay order, verify the payment signature on the server, then release the PDF from private R2 storage. Keep secret keys in Worker secrets. Never put paid PDFs in /public.
 
-## If you host on Cloudflare Pages instead
-Cloudflare Pages: build command empty, output directory `public`. Or: npx wrangler pages deploy public --project-name getreviz
-Never put paid PDFs in public/ or in the Git repository if it is public.
+## Admin dashboard and subject GIFs
+Open /admin/, choose Subjects, enter your password. Products, orders and customers still stay in your browser (download backups).
+One-time setup, in the `reviz` folder:
+1. `npx wrangler login`
+2. `npx wrangler kv namespace create GIFS` and paste the id into wrangler.jsonc.
+3. `npx wrangler deploy`
+4. `npx wrangler secret put ADMIN_TOKEN` and type a long password (12+ characters, not used elsewhere).
+Cloudflare Pages instead: deploy with `npx wrangler pages deploy public --project-name getreviz`, then in the dashboard add a KV binding named GIFS and a secret named ADMIN_TOKEN, and deploy again. Delete wrangler.jsonc first.
+Free KV plan limits: 100,000 reads and 1,000 writes a day. A visit that loads GIF settings uses 7 reads plus 1 per GIF shown.

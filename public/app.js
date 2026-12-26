@@ -52,3 +52,8 @@ render();
 if(window.IntersectionObserver&&!calm.matches){const c=$('.contact');c.classList.add('wait');new IntersectionObserver(([e],o)=>{if(e.isIntersecting){c.classList.replace('wait','pop');o.disconnect()}}).observe(c)}
 // The atom uses SVG motion, which CSS reduced-motion rules do not stop
 if(calm.matches){const stop=()=>app.querySelectorAll('svg.art').forEach(s=>s.pauseAnimations());addEventListener('hashchange',()=>setTimeout(stop));stop()}
+// GIFs uploaded in the admin replace the built-in illustrations
+let GIFS={};
+function useGifs(){if(calm.matches)return;app.querySelectorAll('.subjects a').forEach(a=>{const k=a.hash.split('/')[1],old=a.querySelector('svg.art');if(!old||!GIFS[k])return;
+const img=new Image();img.className='art';img.alt='';img.onload=()=>old.replaceWith(img);img.src=`api/gif/${k}?v=${GIFS[k]}`})}
+fetch('api/gifs').then(r=>r.ok?r.json():{}).then(d=>{GIFS=d;useGifs();new MutationObserver(useGifs).observe(app,{childList:true})}).catch(()=>{});

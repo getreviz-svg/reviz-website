@@ -1,1 +1,7 @@
-{ "name": "reviz-website", "compatibility_date": "2026-12-01", "assets": { "directory": "./public" } }
+{
+  "name": "reviz-website",
+  "compatibility_date": "2026-03-01",
+  "main": "src/api.js",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "kv_namespaces": [ { "binding": "GIFS", "id": "PASTE_YOUR_KV_ID" } ]
+}
